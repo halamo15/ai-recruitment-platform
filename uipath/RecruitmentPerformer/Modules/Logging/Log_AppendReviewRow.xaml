@@ -1,0 +1,354 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Log_AppendReviewRow" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_ExistingNotified" Type="OutArgument(x:String)" />
+    <x:Property Name="io_dtReview" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="io_Row" Type="InOutArgument(sd:DataRow)" />
+    <x:Property Name="in_TechnicalTask" Type="InArgument(x:String)" />
+    <x:Property Name="in_Summary" Type="InArgument(x:String)" />
+    <x:Property Name="in_JobKey" Type="InArgument(x:String)" />
+    <x:Property Name="in_Notified" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_ExpiresAt" Type="InArgument(x:String)" />
+    <x:Property Name="in_Score" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_Decision" Type="InArgument(x:String)" />
+    <x:Property Name="in_Status" Type="InArgument(x:String)" />
+    <x:Property Name="in_AssessmentToken" Type="InArgument(x:String)" />
+    <x:Property Name="in_AssessmentUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_WorkbookPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_SheetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_CandidateEmail" Type="InArgument(x:String)" />
+    <x:Property Name="in_CandidateName" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Log_AppendReviewRow_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Log_AppendReviewRow" sap:VirtualizedContainerService.HintSize="749,4099" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataRow" Name="newRow" />
+      <Variable x:TypeArguments="sd:DataRow" Name="existingRow" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtReview" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,4076" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,3636" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="variable1" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;[Log_AppendReviewRow] Starting upsert | candidate=&quot; &amp; If(in_CandidateEmail, &quot;&quot;).Trim() &amp; _&#xA;&quot; | token=&quot; &amp; If(in_AssessmentToken, &quot;&quot;).Trim() &amp; _&#xA;&quot; | decision=&quot; &amp; If(in_Decision, &quot;&quot;).Trim() &amp; _&#xA;&quot; | status=&quot; &amp; If(in_Status, &quot;&quot;).Trim() &amp; _&#xA;&quot; | sheet=&quot; &amp; If(in_SheetName, &quot;&quot;).Trim() &amp; _&#xA;&quot; | path=&quot; &amp; If(in_WorkbookPath, &quot;&quot;).Trim()]" />
+          <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_WorkbookPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey("ReviewSheetPath") AndAlso in_Config("ReviewSheetPath") IsNot Nothing, in_Config("ReviewSheetPath").ToString().Trim(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_SheetName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey("ReviewSheetName") AndAlso in_Config("ReviewSheetName") IsNot Nothing, in_Config("ReviewSheetName").ToString().Trim(), "Reviews")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[String.IsNullOrWhiteSpace(in_WorkbookPath)]" sap:VirtualizedContainerService.HintSize="452,338" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;ReviewSheetPath is missing in Config or arguments.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+          <If Condition="[System.IO.File.Exists(in_WorkbookPath)]" sap:VirtualizedContainerService.HintSize="452,643" sap2010:WorkflowViewState.IdRef="If_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,278" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:ReadRange AddHeaders="True" DataTable="[dtReview]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[in_SheetName]" WorkbookPathResource="[LocalResource.FromPath(in_WorkbookPath)]">
+                  <ui:ReadRange.Range>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ui:ReadRange.Range>
+                </ui:ReadRange>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dtReview]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable">[New System.Data.DataTable()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Else>
+          </If>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="If Not String.IsNullOrWhiteSpace(in_WorkbookPath) Then&#xA;    Dim folderPath As String = System.IO.Path.GetDirectoryName(in_WorkbookPath)&#xA;    If Not String.IsNullOrWhiteSpace(folderPath) Then&#xA;        System.IO.Directory.CreateDirectory(folderPath)&#xA;    End If&#xA;End If&#xA;&#xA;If io_dtReview Is Nothing Then&#xA;    io_dtReview = New System.Data.DataTable()&#xA;End If&#xA;&#xA;Dim requiredCols As String() = {&#xA;    &quot;CandidateEmail&quot;, &quot;CandidateName&quot;, &quot;JobKey&quot;,&#xA;    &quot;Status&quot;, &quot;Notified&quot;, &quot;Score&quot;,&#xA;    &quot;Summary&quot;, &quot;TechnicalTask&quot;,&#xA;    &quot;AssessmentToken&quot;, &quot;AssessmentUrl&quot;, &quot;ExpiresAt&quot;,&#xA;    &quot;SubmittedAt&quot;, &quot;UpdatedAt&quot;&#xA;}&#xA;&#xA;For Each colName As String In requiredCols&#xA;    If Not io_dtReview.Columns.Contains(colName) Then&#xA;        If colName = &quot;Score&quot; Then&#xA;            io_dtReview.Columns.Add(colName, GetType(Int32))&#xA;        Else&#xA;            io_dtReview.Columns.Add(colName, GetType(String))&#xA;        End If&#xA;    End If&#xA;Next" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WorkbookPath">[in_WorkbookPath]</InArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="io_dtReview">[dtReview]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataRow">[existingRow]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataRow" xml:space="preserve">[dtReview.AsEnumerable().FirstOrDefault(Function(r) _
+    r.Table.Columns.Contains("CandidateEmail") AndAlso Not IsDBNull(r("CandidateEmail")) AndAlso _
+    r("CandidateEmail").ToString().Trim().Equals(If(in_CandidateEmail, "").Trim(), StringComparison.OrdinalIgnoreCase) AndAlso _
+    ((Not r.Table.Columns.Contains("JobKey")) OrElse _
+     (Not IsDBNull(r("JobKey")) AndAlso r("JobKey").ToString().Trim().Equals(If(in_JobKey, "").Trim(), StringComparison.OrdinalIgnoreCase))))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[existingRow IsNot Nothing]" sap:VirtualizedContainerService.HintSize="452,1047" sap2010:WorkflowViewState.IdRef="If_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,454" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="If io_Row.Table.Columns.Contains(&quot;CandidateEmail&quot;) Then io_Row(&quot;CandidateEmail&quot;) = If(in_CandidateEmail, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;CandidateName&quot;) Then io_Row(&quot;CandidateName&quot;) = If(in_CandidateName, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;JobKey&quot;) Then io_Row(&quot;JobKey&quot;) = If(in_JobKey, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;Status&quot;) Then io_Row(&quot;Status&quot;) = If(in_Status, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;Summary&quot;) Then io_Row(&quot;Summary&quot;) = If(in_Summary, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;TechnicalTask&quot;) Then io_Row(&quot;TechnicalTask&quot;) = If(in_TechnicalTask, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;AssessmentToken&quot;) Then io_Row(&quot;AssessmentToken&quot;) = If(in_AssessmentToken, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;AssessmentUrl&quot;) Then io_Row(&quot;AssessmentUrl&quot;) = If(in_AssessmentUrl, &quot;&quot;).Trim()&#xA;If io_Row.Table.Columns.Contains(&quot;ExpiresAt&quot;) Then io_Row(&quot;ExpiresAt&quot;) = If(in_ExpiresAt, &quot;&quot;).Trim()&#xA;&#xA;If io_Row.Table.Columns.Contains(&quot;Notified&quot;) Then&#xA;    Dim existingNotified As String = If(IsDBNull(io_Row(&quot;Notified&quot;)) OrElse io_Row(&quot;Notified&quot;) Is Nothing, &quot;&quot;, io_Row(&quot;Notified&quot;).ToString().Trim())&#xA;    Dim cleanNotified As String = If(in_Notified, &quot;&quot;).Trim()&#xA;    If String.Equals(existingNotified, &quot;Yes&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;        io_Row(&quot;Notified&quot;) = &quot;Yes&quot;&#xA;    ElseIf Not String.IsNullOrWhiteSpace(cleanNotified) Then&#xA;        io_Row(&quot;Notified&quot;) = cleanNotified&#xA;    Else&#xA;        io_Row(&quot;Notified&quot;) = &quot;No&quot;&#xA;    End If&#xA;End If&#xA;&#xA;If io_Row.Table.Columns.Contains(&quot;Score&quot;) Then&#xA;    If io_Row.Table.Columns(&quot;Score&quot;).DataType Is GetType(Int32) Then&#xA;        io_Row(&quot;Score&quot;) = in_Score&#xA;    Else&#xA;        io_Row(&quot;Score&quot;) = in_Score.ToString()&#xA;    End If&#xA;End If&#xA;&#xA;Dim nowIso As String = DateTime.UtcNow.ToString(&quot;o&quot;)&#xA;If io_Row.Table.Columns.Contains(&quot;SubmittedAt&quot;) AndAlso (IsDBNull(io_Row(&quot;SubmittedAt&quot;)) OrElse String.IsNullOrWhiteSpace(io_Row(&quot;SubmittedAt&quot;).ToString())) Then&#xA;    io_Row(&quot;SubmittedAt&quot;) = nowIso&#xA;End If&#xA;If io_Row.Table.Columns.Contains(&quot;UpdatedAt&quot;) Then io_Row(&quot;UpdatedAt&quot;) = nowIso" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                  <ui:InvokeCode.Arguments>
+                    <InOutArgument x:TypeArguments="sd:DataRow" x:Key="io_Row">[existingRow]</InOutArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_Score">[in_Score]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ExpiresAt">[in_ExpiresAt]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_AssessmentUrl ">[in_AssessmentUrl]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Status">[in_Status]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_JobKey">[in_JobKey]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CandidateEmail">[in_CandidateEmail]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CandidateName">[in_CandidateName]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Notified">[in_Notified]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_TechnicalTask">[in_TechnicalTask]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Summary">[in_Summary]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_AssessmentToken">[in_AssessmentToken]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,454" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim newRow As System.Data.DataRow = io_dtReview.NewRow()&#xA;Dim nowIso As String = DateTime.UtcNow.ToString(&quot;o&quot;)&#xA;&#xA;newRow(&quot;CandidateEmail&quot;) = If(in_CandidateEmail, &quot;&quot;).Trim()&#xA;newRow(&quot;CandidateName&quot;) = If(in_CandidateName, &quot;&quot;).Trim()&#xA;newRow(&quot;JobKey&quot;) = If(in_JobKey, &quot;&quot;).Trim()&#xA;newRow(&quot;Status&quot;) = If(in_Status, &quot;&quot;).Trim()&#xA;newRow(&quot;Notified&quot;) = If(String.IsNullOrWhiteSpace(in_Notified), &quot;No&quot;, in_Notified.Trim())&#xA;newRow(&quot;Summary&quot;) = If(in_Summary, &quot;&quot;).Trim()&#xA;newRow(&quot;TechnicalTask&quot;) = If(in_TechnicalTask, &quot;&quot;).Trim()&#xA;newRow(&quot;AssessmentToken&quot;) = If(in_AssessmentToken, &quot;&quot;).Trim()&#xA;newRow(&quot;AssessmentUrl&quot;) = If(in_AssessmentUrl, &quot;&quot;).Trim()&#xA;newRow(&quot;ExpiresAt&quot;) = If(in_ExpiresAt, &quot;&quot;).Trim()&#xA;newRow(&quot;Score&quot;) = If(io_dtReview.Columns(&quot;Score&quot;).DataType Is GetType(Int32), CObj(in_Score), CObj(in_Score.ToString()))&#xA;newRow(&quot;SubmittedAt&quot;) = nowIso&#xA;newRow(&quot;UpdatedAt&quot;) = nowIso&#xA;&#xA;io_dtReview.Rows.Add(newRow)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                  <ui:InvokeCode.Arguments>
+                    <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dtReview">[dtReview]</InOutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Status">[in_Status]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CandidateName">[in_CandidateName]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CandidateEmail">[in_CandidateEmail]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_Score">[in_Score]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ExpiresAt">[in_ExpiresAt]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_AssessmentUrl">[in_AssessmentUrl]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_AssessmentToken">[in_AssessmentToken]</InArgument>
+                    <InOutArgument x:TypeArguments="sd:DataRow" x:Key="io_Row">[io_Row]</InOutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Notified">[in_Notified]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Summary">[in_Summary]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_TechnicalTask">[in_TechnicalTask]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_JobKey">[in_JobKey]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+              </Sequence>
+            </If.Else>
+          </If>
+          <ui:WriteRange DataTable="[dtReview]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="452,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[in_SheetName]" WorkbookPathResource="[LocalResource.FromPath(in_WorkbookPath)]">
+            <ui:WriteRange.StartingCell>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ui:WriteRange.StartingCell>
+          </ui:WriteRange>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[Log_AppendReviewRow] Upserted candidate=&quot; &amp; If(in_CandidateEmail, &quot;&quot;).Trim() &amp; _&#xA;&quot; | token=&quot; &amp; If(in_AssessmentToken, &quot;&quot;).Trim() &amp; _&#xA;&quot; | status=&quot; &amp; If(in_Status, &quot;&quot;).Trim() &amp; _&#xA;&quot; | sheet=&quot; &amp; If(in_SheetName, &quot;&quot;).Trim() &amp; _&#xA;&quot; | rows=&quot; &amp; If(dtReview IsNot Nothing, dtReview.Rows.Count.ToString(), &quot;0&quot;)]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,283" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[Log_AppendReviewRow] Failed candidate=&quot; &amp; If(in_CandidateEmail Is Nothing, &quot;&quot;, in_CandidateEmail).Trim() &amp; &quot; | token=&quot; &amp; If(in_AssessmentToken Is Nothing, &quot;&quot;, in_AssessmentToken).Trim() &amp; &quot; | path=&quot; &amp; If(in_WorkbookPath Is Nothing, &quot;&quot;, in_WorkbookPath).Trim() &amp; &quot; | error=&quot; &amp; exception.Message]" />
+              <Rethrow sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="Rethrow_2" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>
